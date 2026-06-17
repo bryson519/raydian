@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瑞典實習生存網站｜完整實用版</title>
+  <style>
+    :root {
+      --blue: #e97ea5;
+      --blue-deep: #c85b84;
+      --blue-soft: #fff1f6;
+      --yellow: #ffb7cf;
+      --yellow-soft: #fff2f8;
+      --green: #4f8f67;
+      --green-soft: #edf8f0;
+      --card: #ffffff;
+      --text: #5b3141;
+      --muted: #8a6472;
+      --line: #f0d8e2;
+      --shadow: 0 18px 44px rgba(233, 126, 165, 0.18);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, rgba(255, 183, 207, 0.38), transparent 20%), linear-gradient(180deg, #fff5f8 0%, #fffdfd 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+
+    .container {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .hero { padding: 24px 0 20px; }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(233, 126, 165, 0.98), rgba(200, 91, 132, 0.97));
+      color: #fff;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .hero-card::before { width: 300px; height: 300px; top: -120px; right: -80px; }
+    .hero-card::after { width: 180px; height: 180px; bottom: -60px; left: -40px; }
+
+    .hero-content,
+    .hero-tools,
+    .hero-nav,
+    .hero-stats { position: relative; z-index: 1; }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.03rem;
+    }
+
+    .hero-stats,
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .city-grid,
+    .tool-grid,
+    .weather-grid,
+    .language-grid,
+    .faq-grid,
+    .journal-grid,
+    .tips-grid,
+    .checklist-grid,
+    .budget-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; }
+    .grid-2, .weather-grid, .budget-grid, .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3, .journal-grid, .city-grid, .language-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4, .faq-grid, .checklist-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .hero-nav a,
+    .hero-tools button,
+    .budget-actions button,
+    .todo-input button,
+    .filter-tabs button,
+    .reset-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+
+    .hero-nav a {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+    }
+
+    .hero-nav a:hover,
+    button:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .hero-tools {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-tools h3,
+    .hero-tools p { color: #fff; }
+
+    .countdown {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--yellow);
+      line-height: 1;
+      margin: 6px 0 10px;
+    }
+
+    .mini-meta {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-tool-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    main { padding: 10px 0 42px; }
+    .section { margin-bottom: 22px; }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title p,
+    .subtle,
+    .meta,
+    .budget-note,
+    .faq-item p,
+    .city-card p,
+    .weather-card p,
+    .tool-card p,
+    .journal-card p,
+    .tip-card p,
+    .todo-list li { color: var(--muted); }
+
+    .card,
+    .stat,
+    .tool-card,
+    .city-card,
+    .faq-item,
+    .journal-card,
+    .weather-card,
+    .tip-card,
+    .check-card,
+    .budget-card,
+    .language-card,
+    .packing-item,
+    .todo-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 24px rgba(20, 58, 96, 0.06);
+    }
+
+    .card,
+    .tool-card,
+    .city-card,
+    .faq-item,
+    .journal-card,
+    .weather-card,
+    .tip-card,
+    .check-card,
+    .budget-card,
+    .language-card,
+    .todo-box { padding: 20px; }
+
+    .stat {
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ffe0eb;
+      color: var(--blue-deep);
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 8px 8px 0;
+    }
+
+    .green-tag {
+      background: #ffeef4;
+      color: #b3567a;
+    }
+
+    .weather-mode {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .primary-btn { background: var(--blue); color: #fff; }
+    .light-btn { background: #ffe8f0; color: var(--blue-deep); }
+    .soft-btn { background: rgba(255,255,255,0.18); color: #fff; }
+    .reset-btn { background: #fff0f5; color: var(--blue-deep); }
+
+    .weather-highlight {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .weather-card.special {
+      background: linear-gradient(135deg, #fff0f6, #ffffff);
+    }
+
+    .weather-temp {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--blue-deep);
+      line-height: 1;
+      margin: 10px 0;
+    }
+
+    .weather-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .packing-toolbar,
+    .budget-actions,
+    .todo-input,
+    .filter-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .packing-progress,
+    .budget-total,
+    .todo-count { font-weight: 700; color: var(--blue); }
+
+    .packing-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #fffafd;
+    }
+
+    .packing-item input,
+    .todo-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .packing-item.done,
+    .todo-item.done {
+      background: #edf6ed;
+      border-color: #b7d9b9;
+    }
+
+    .packing-item.done .packing-text,
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: #57715a;
+    }
+
+    .language-card span {
+      display: inline-block;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .budget-card input,
+    .todo-input input,
+    .faq-search input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .tool-card input,
+    .tool-card select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    .budget-summary {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .budget-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 8px;
+    }
+
+    .budget-line:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .journal-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .journal-form input,
+    .journal-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 15px;
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .journal-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .saved-journal-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .saved-journal-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #fffafd;
+    }
+
+    .saved-journal-item h4 {
+      margin-bottom: 6px;
+    }
+
+    .saved-journal-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .journal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #fffafd;
+    }
+
+    .journal-card {
+      position: relative;
+      overflow: hidden;
+      padding-left: 24px;
+    }
+
+    .journal-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--yellow);
+    }
+
+    .faq-search { max-width: 340px; }
+    .faq-item.hidden,
+    .city-card.hidden { display: none; }
+
+    .link-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .link-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #fbfdff;
+    }
+
+    .link-item a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fff1f6, #fff9fb);
+      color: var(--blue-deep);
+      border: 1px solid #f2d6e2;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 8px 0 34px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-layout,
+      .hero-stats,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .city-grid,
+      .tool-grid,
+      .weather-grid,
+      .language-grid,
+      .faq-grid,
+      .journal-grid,
+      .tips-grid,
+      .checklist-grid,
+      .budget-grid,
+      .weather-highlight { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .card,
+      .tool-card,
+      .city-card,
+      .faq-item,
+      .journal-card,
+      .weather-card,
+      .tip-card,
+      .check-card,
+      .budget-card,
+      .language-card,
+      .todo-box { padding: 18px; }
+
+      .hero-nav a,
+      .hero-tools button,
+      .budget-actions button,
+      .todo-input button,
+      .filter-tabs button,
+      .reset-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="badge">🇸🇪 瑞典實習生存網站｜完整實用版</div>
+            <h1>去瑞典實習，不只生存，還要過得很穩</h1>
+            <p>這個網站幫你把瑞典實習前、中、後最常用到的資訊整理成完整工具站：從文化、語言、天氣、行李，到城市選擇、生活預算、出發倒數、每日任務與 FAQ，讓你不是只看資訊，而是真的能拿來用。</p>
+
+            <div class="hero-stats">
+              <div class="stat"><strong>10+ 功能模組</strong>不只是介紹，而是有互動、有工具的實用網站。</div>
+              <div class="stat"><strong>實習前中後</strong>從準備、適應到記錄，都有可以直接使用的內容。</div>
+              <div class="stat"><strong>北歐生活感</strong>協助你更快融入瑞典的節奏與日常。</div>
+            </div>
+
+            <nav class="hero-nav">
+              <a href="#culture">文化</a>
+              <a href="#language">語言</a>
+              <a href="#weather">天氣</a>
+              <a href="#packing">行李</a>
+              <a href="#budget">預算</a>
+              <a href="#cities">城市</a>
+              <a href="#planner">任務</a>
+              <a href="#journal">日誌</a>
+              <a href="#faq">FAQ</a>
+            </nav>
+          </div>
+
+          <aside class="hero-tools">
+            <h3>出發倒數</h3>
+            <div class="countdown" id="countdownDays">42 天</div>
+            <div class="mini-meta">以 2026/08/01 作為示意出發日，可自行修改程式內日期。</div>
+            <button class="soft-btn" id="countdownToggleBtn">切換到抵達提醒</button>
+
+            <div class="hero-tool-box">
+              <h3 style="margin-bottom: 8px;">今日重點</h3>
+              <p id="dailyHighlight">先檢查護照、保險文件，以及你是否準備好一套防風外套。</p>
+            </div>
+
+            <div class="hero-tool-box">
+              <h3 style="margin-bottom: 8px;">快速建議</h3>
+              <p>如果你是第一次去北歐，先把「保暖、交通卡、刷卡支付、fika 社交」這四件事記住，適應速度會快很多。</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="section" id="culture">
+        <div class="section-title">
+          <div>
+            <h2>瑞典文化介紹</h2>
+            <p>先理解文化節奏，比背一堆資料更有用。</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Lagom：剛剛好就很好</h3>
+            <p>瑞典文化很重視平衡，不過度張揚，也不刻意內耗。工作與生活常見理性、安靜、清楚的節奏。</p>
+            <span class="tag">適度</span><span class="tag">平衡</span><span class="tag">效率</span>
+          </article>
+          <article class="card">
+            <h3>Fika：咖啡休息是社交文化</h3>
+            <p>fika 不只是吃點心，而是建立關係的時間。實習時願意參與 fika，通常更容易融入同事圈。</p>
+            <span class="tag">團隊融入</span><span class="tag">聊天</span><span class="tag">肉桂捲</span>
+          </article>
+          <article class="card">
+            <h3>尊重界線與守時</h3>
+            <p>瑞典人重視準時、溝通直接但有禮，也很尊重個人空間。會議、排程與答應過的事情通常都很明確。</p>
+            <span class="tag">守時</span><span class="tag">禮貌</span><span class="tag">清楚界線</span>
+          </article>
+        </div>
+
+        <div class="tips-grid grid-2" style="margin-top: 18px;">
+          <article class="tip-card">
+            <h3>實習生生存提醒</h3>
+            <p>有問題可以問，但先整理好重點；主動參與 fika；英文通常足夠，但學幾句瑞典語非常加分。</p>
+            <span class="tag green-tag">英文可通</span>
+            <span class="tag green-tag">環保意識高</span>
+            <span class="tag green-tag">工作生活平衡</span>
+          </article>
+          <article class="tip-card">
+            <h3>生活感受預告</h3>
+            <p>夏天日照長、冬天黑得早；自然很多；現金很少用；安靜但不冷漠，是不少人喜歡上瑞典的原因。</p>
+            <span class="tag">長日照</span>
+            <span class="tag">自然近</span>
+            <span class="tag">刷卡社會</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="language">
+        <div class="section-title">
+          <div>
+            <h2>常用瑞典語</h2>
+            <p>不求流利，先學會實用句子就很夠。</p>
+          </div>
+        </div>
+
+        <div class="language-grid">
+          <div class="language-card"><span>Hej</span><h3>嗨／你好</h3><p>最常見的打招呼方式，職場與日常都實用。</p></div>
+          <div class="language-card"><span>Tack</span><h3>謝謝</h3><p>超高頻，買東西、收信、被幫忙都會用到。</p></div>
+          <div class="language-card"><span>Ursäkta</span><h3>不好意思</h3><p>借過、打斷、問問題都可以當禮貌開場。</p></div>
+          <div class="language-card"><span>Jag förstår inte</span><h3>我聽不懂</h3><p>很實用，對方通常會改說英文或放慢速度。</p></div>
+          <div class="language-card"><span>Pratar du engelska?</span><h3>你會說英文嗎？</h3><p>行政、醫療、交通與問路都很常用。</p></div>
+          <div class="language-card"><span>Var ligger stationen?</span><h3>車站在哪裡？</h3><p>對剛到當地時特別實用。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="food">
+        <div class="section-title">
+          <div>
+            <h2>瑞典經典菜單</h2>
+            <p>如果你去瑞典生活，這些食物真的很值得認識，也很常代表當地日常。</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Köttbullar 瑞典肉丸</h3>
+            <p>最經典的代表料理之一，通常搭配馬鈴薯泥、奶油醬、越橘果醬與醃黃瓜，是很多人對瑞典食物的第一印象。</p>
+            <span class="tag">主餐代表</span>
+            <span class="tag">鹹甜搭配</span>
+          </article>
+
+          <article class="card">
+            <h3>Kanelbulle 肉桂捲</h3>
+            <p>fika 靈魂甜點。瑞典人喝咖啡配肉桂捲非常日常，幾乎是融入當地生活時一定會遇到的味道。</p>
+            <span class="tag">fika 經典</span>
+            <span class="tag">甜點必吃</span>
+          </article>
+
+          <article class="card">
+            <h3>Gravlax 醃鮭魚</h3>
+            <p>北歐感很強的料理之一，通常會搭配麵包、馬鈴薯或醬汁，味道細緻、帶點鹹香與清爽。</p>
+            <span class="tag">北歐風味</span>
+            <span class="tag">海鮮代表</span>
+          </article>
+
+          <article class="card">
+            <h3>Toast Skagen 鮮蝦吐司</h3>
+            <p>常見的瑞典前菜，把鮮蝦、醬料與香草放在烤吐司上，外觀看起來簡單，但很有北歐餐桌感。</p>
+            <span class="tag">前菜</span>
+            <span class="tag">餐廳常見</span>
+          </article>
+
+          <article class="card">
+            <h3>Semla 奶油小麵包</h3>
+            <p>偏季節性的經典甜點，裡面常有杏仁餡和鮮奶油。每到特定時節就很有人氣。</p>
+            <span class="tag">季節甜點</span>
+            <span class="tag">高人氣</span>
+          </article>
+
+          <article class="card">
+            <h3>Pepparkakor 薑餅</h3>
+            <p>在冬季與節慶氛圍中特別常見，帶點香料氣息，是很多人會聯想到瑞典冬天的經典味道。</p>
+            <span class="tag">節慶感</span>
+            <span class="tag">冬季代表</span>
+          </article>
+        </div>
+
+        <div class="tool-grid" style="margin-top: 18px;">
+          <article class="tool-card">
+            <h3>瑞典 fika 推薦組合</h3>
+            <p>如果你不知道第一次 fika 要點什麼，可以先從這個組合開始：</p>
+            <div class="result-box">☕ 黑咖啡 / 拿鐵 + Kanelbulle 肉桂捲 + 一個安靜聊天的下午</div>
+          </article>
+
+          <article class="tool-card">
+            <h3>初到瑞典的吃飯建議</h3>
+            <p>如果你不熟當地菜單，先找有英文菜單的咖啡館、超市熟食區或連鎖簡餐，會比較容易上手。</p>
+            <div class="result-box">先從肉丸、鮭魚、肉桂捲開始認識瑞典食物，通常最不容易踩雷。</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="weather">
+        <div class="section-title">
+          <div>
+            <h2>天氣資訊</h2>
+            <p>除了季節資訊，也做成可切換的體感模式。</p>
+          </div>
+        </div>
+
+        <div class="weather-highlight">
+          <article class="weather-card special">
+            <h3>斯德哥爾摩本週體感</h3>
+            <div class="weather-temp" id="currentTemp">12°C</div>
+            <p id="weatherSummary">偏涼、有風，洋蔥式穿搭最安全。</p>
+            <div class="weather-meta">
+              <span>🌬️ 風感明顯</span>
+              <span>🧥 薄外套必備</span>
+              <span>🌦️ 可能有短暫降雨</span>
+            </div>
+            <div class="weather-mode">
+              <button class="primary-btn" id="winterBtn">冬季模式</button>
+              <button class="light-btn" id="mildBtn">春秋模式</button>
+              <button class="light-btn" id="summerBtn">夏季模式</button>
+            </div>
+          </article>
+
+          <article class="weather-card">
+            <h3>穿搭策略</h3>
+            <div class="tips-grid">
+              <div class="tip-card"><h3>洋蔥式穿搭</h3><p>發熱衣、毛衣、外套分層最實用。</p></div>
+              <div class="tip-card"><h3>防風比厚更重要</h3><p>瑞典常常是風讓體感溫度大降。</p></div>
+              <div class="tip-card"><h3>鞋子要耐走耐濕</h3><p>防水鞋與厚襪真的會增加幸福感。</p></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="weather-grid" style="margin-top: 18px;">
+          <div class="weather-card"><h3>春季 3–5 月</h3><p>0–15°C，忽冷忽熱，適合薄羽絨與防風外套。</p></div>
+          <div class="weather-card"><h3>夏季 6–8 月</h3><p>15–25°C，白天長，但早晚仍可能偏涼。</p></div>
+          <div class="weather-card"><h3>秋季 9–11 月</h3><p>5–15°C，風大、下雨機率提高，針織和風衣很常用。</p></div>
+          <div class="weather-card"><h3>冬季 12–2 月</h3><p>-10–5°C，日照短，需要保暖配件與防滑鞋。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="packing">
+        <div class="section-title">
+          <div>
+            <h2>行李清單</h2>
+            <p>可打勾、看進度，也可以一鍵重設。</p>
+          </div>
+        </div>
+
+        <article class="card">
+          <div class="packing-toolbar">
+            <div class="packing-progress" id="packingProgress">已完成 0 / 12 項</div>
+            <button class="reset-btn" id="resetPackingBtn">重設清單</button>
+          </div>
+
+          <div class="checklist-grid" id="packingList">
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">護照與簽證／居留文件</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">實習 offer、保險與緊急聯絡資訊</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">保暖外套、毛帽、圍巾、手套</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">防水鞋與厚襪</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">筆電、充電器、轉接頭</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">常備藥與個人處方藥</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">信用卡／金融卡</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">保溫杯或水瓶</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">正式一點的實習穿搭</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">一點家鄉零食做社交</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">盥洗與保養用品</span></label>
+            <label class="packing-item"><input type="checkbox" /><span class="packing-text">紙本與雲端備份文件</span></label>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="budget">
+        <div class="section-title">
+          <div>
+            <h2>生活預算小工具</h2>
+            <p>大致抓一下每月開銷，心裡會穩很多。</p>
+          </div>
+        </div>
+
+        <div class="budget-grid">
+          <article class="budget-card">
+            <h3>每月預算輸入</h3>
+            <div class="tips-grid">
+              <div><label class="subtle">住宿（SEK）</label><input id="rentInput" type="number" value="6500" /></div>
+              <div><label class="subtle">飲食（SEK）</label><input id="foodInput" type="number" value="2800" /></div>
+              <div><label class="subtle">交通（SEK）</label><input id="transportInput" type="number" value="1000" /></div>
+              <div><label class="subtle">娛樂／其他（SEK）</label><input id="miscInput" type="number" value="1500" /></div>
+            </div>
+            <div class="budget-actions" style="margin-top: 14px;">
+              <button class="primary-btn" id="calcBudgetBtn">重新計算</button>
+              <button class="light-btn" id="budgetPresetBtn">套用節省版</button>
+            </div>
+          </article>
+
+          <article class="budget-card">
+            <h3>預算摘要</h3>
+            <div class="budget-total" id="budgetTotal">總計：11800 SEK / 月</div>
+            <div class="budget-summary" id="budgetSummary">
+              <div class="budget-line"><span>住宿</span><strong>6500 SEK</strong></div>
+              <div class="budget-line"><span>飲食</span><strong>2800 SEK</strong></div>
+              <div class="budget-line"><span>交通</span><strong>1000 SEK</strong></div>
+              <div class="budget-line"><span>娛樂／其他</span><strong>1500 SEK</strong></div>
+            </div>
+            <p class="budget-note" id="budgetAdvice" style="margin-top: 14px;">這是偏中等生活型態的預算，若住學生宿舍或自己煮飯，通常還可以再壓低。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="cities">
+        <div class="section-title">
+          <div>
+            <h2>城市資訊</h2>
+            <p>不同城市，生活節奏真的會不一樣。</p>
+          </div>
+          <div class="filter-tabs">
+            <button class="light-btn city-filter active" data-city="all">全部</button>
+            <button class="light-btn city-filter" data-city="capital">大城市</button>
+            <button class="light-btn city-filter" data-city="student">學生城</button>
+          </div>
+        </div>
+
+        <div class="city-grid" id="cityGrid">
+          <article class="city-card" data-type="capital"><h3>斯德哥爾摩 Stockholm</h3><p>資源多、公司多、交通方便，但生活成本也最高，適合喜歡城市節奏的人。</p></article>
+          <article class="city-card" data-type="capital"><h3>哥德堡 Gothenburg</h3><p>港口城市，生活氛圍比較鬆，創新與工業公司也不少，風通常很有存在感。</p></article>
+          <article class="city-card" data-type="student"><h3>隆德 Lund</h3><p>學生城代表，生活圈單純，國際學生多，學術氛圍濃厚。</p></article>
+          <article class="city-card" data-type="student"><h3>烏普薩拉 Uppsala</h3><p>學生與研究氛圍很強，離斯德哥爾摩不遠，生活節奏相對舒服。</p></article>
+          <article class="city-card" data-type="capital"><h3>馬爾默 Malmö</h3><p>靠近丹麥，城市多元，有年輕與國際感，氣氛也比較活。</p></article>
+          <article class="city-card" data-type="student"><h3>林雪平 Linköping</h3><p>科技與大學並存，適合喜歡安靜、有秩序生活感的人。</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="transport">
+        <div class="section-title">
+          <div>
+            <h2>交通與火車查詢</h2>
+            <p>這區改成真的能用的入口，幫你直接前往瑞典交通服務。</p>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card">
+            <h3>瑞典火車查詢助手</h3>
+            <p>輸入起點與終點後，點一下就能開啟 SJ 官方查詢頁面。SJ 是瑞典最常用的火車查詢與訂票平台之一。</p>
+            <div class="tips-grid">
+              <div>
+                <label class="subtle">起點城市</label>
+                <input id="trainFrom" type="text" placeholder="例如：Stockholm" />
+              </div>
+              <div>
+                <label class="subtle">終點城市</label>
+                <input id="trainTo" type="text" placeholder="例如：Uppsala" />
+              </div>
+            </div>
+            <div class="budget-actions" style="margin-top: 14px;">
+              <button class="primary-btn" id="trainSearchBtn">前往 SJ 查火車</button>
+              <button class="light-btn" id="trainExampleBtn">帶入範例</button>
+            </div>
+            <div class="result-box" id="trainSearchResult">提示：你可以輸入 Stockholm → Gothenburg、Uppsala、Malmö 等常見城市組合。</div>
+          </article>
+
+          <article class="tool-card">
+            <h3>常用交通服務連結</h3>
+            <p>不只火車，連市區交通、機場巴士與跨城查詢都一起整理。</p>
+            <div class="link-list">
+              <div class="link-item"><span>SJ 瑞典國鐵</span><a href="https://www.sj.se/" target="_blank" rel="noopener">開啟查詢</a></div>
+              <div class="link-item"><span>SL 斯德哥爾摩大眾運輸</span><a href="https://sl.se/" target="_blank" rel="noopener">開啟查詢</a></div>
+              <div class="link-item"><span>Skånetrafiken 南瑞典交通</span><a href="https://www.skanetrafiken.se/" target="_blank" rel="noopener">開啟查詢</a></div>
+              <div class="link-item"><span>Flygbussarna 機場巴士</span><a href="https://www.flygbussarna.se/" target="_blank" rel="noopener">開啟查詢</a></div>
+              <div class="link-item"><span>Resrobot 全國交通整合查詢</span><a href="https://www.resrobot.se/" target="_blank" rel="noopener">開啟查詢</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="tools">
+        <div class="section-title">
+          <div>
+            <h2>更多實用工具</h2>
+            <p>不是只有看資料，這些工具是讓你直接做決定用的。</p>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card">
+            <h3>SEK / TWD 快速換算</h3>
+            <p>用簡化匯率估算日常開銷，先讓你有感覺就很夠用。</p>
+            <div class="tips-grid">
+              <div>
+                <label class="subtle">SEK 金額</label>
+                <input id="sekInput" type="number" value="100" />
+              </div>
+              <div>
+                <label class="subtle">匯率（1 SEK = ? TWD）</label>
+                <input id="rateInput" type="number" value="3.1" step="0.1" />
+              </div>
+            </div>
+            <div class="budget-actions" style="margin-top: 14px;">
+              <button class="primary-btn" id="convertBtn">換算</button>
+            </div>
+            <div class="result-box" id="convertResult">100 SEK 約等於 310 TWD</div>
+          </article>
+
+          <article class="tool-card">
+            <h3>周末行程靈感產生器</h3>
+            <p>當你想安排小旅行或城市散步時，可以快速抽一個方向。</p>
+            <div class="budget-actions">
+              <button class="primary-btn" id="tripIdeaBtn">給我一個點子</button>
+            </div>
+            <div class="result-box" id="tripIdeaResult">範例：搭火車去 Uppsala 看城市老街、教堂與咖啡店。</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="planner">
+        <div class="section-title">
+          <div>
+            <h2>出發前任務規劃</h2>
+            <p>把待辦做成小工具，你會比較不焦慮。</p>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <article class="todo-box">
+            <h3>待辦清單</h3>
+            <div class="todo-count" id="todoCount">已完成 0 / 4 項</div>
+            <div class="todo-input" style="margin-top: 14px;">
+              <input id="todoInput" type="text" placeholder="新增任務，例如：申請交通卡" />
+              <button class="primary-btn" id="addTodoBtn">新增</button>
+            </div>
+            <ul class="todo-list" id="todoList">
+              <li class="todo-item"><input type="checkbox" /><span class="todo-text">確認住宿地址與入住時間</span></li>
+              <li class="todo-item"><input type="checkbox" /><span class="todo-text">備份所有重要文件到雲端</span></li>
+              <li class="todo-item"><input type="checkbox" /><span class="todo-text">查好從機場到住宿的交通方式</span></li>
+              <li class="todo-item"><input type="checkbox" /><span class="todo-text">和家人更新抵達後聯絡方式</span></li>
+            </ul>
+          </article>
+
+          <article class="tool-card">
+            <h3>第一週建議任務</h3>
+            <p>抵達後先把生活穩住，比急著到處跑更重要。</p>
+            <div class="tips-grid">
+              <div class="tip-card"><h3>Day 1</h3><p>熟悉住宿、附近超市與最近的大眾交通站。</p></div>
+              <div class="tip-card"><h3>Day 2</h3><p>確認公司路線、通勤時間與備用方案。</p></div>
+              <div class="tip-card"><h3>Day 3</h3><p>找一間喜歡的咖啡店，開始建立自己的生活節奏。</p></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="journal">
+        <div class="section-title">
+          <div>
+            <h2>實習日誌</h2>
+            <p>現在不只可以看範例，也能直接在網站裡撰寫與保存你的日誌。</p>
+          </div>
+        </div>
+
+        <div class="journal-grid">
+          <article class="journal-card"><h3>Day 1：初到瑞典的第一印象</h3><p>寫下街景、光線、氣味、交通，以及第一個讓你覺得「真的到北歐了」的瞬間。</p></article>
+          <article class="journal-card"><h3>Week 1：職場文化觀察</h3><p>同事互動、開會節奏、午休與 fika 文化，有什麼和你想像不同？</p></article>
+          <article class="journal-card"><h3>生活技能解鎖</h3><p>今天學會了什麼？像是搭地鐵、買菜、回收分類或自己煮第一餐。</p></article>
+          <article class="journal-card"><h3>文化衝擊小記</h3><p>把不習慣的地方記下來，幾週後回頭看通常會很有趣。</p></article>
+          <article class="journal-card"><h3>本週最感謝的事</h3><p>一位同事、一杯咖啡、一段對話，都可以成為很好的記憶點。</p></article>
+          <article class="journal-card"><h3>給未來自己的提醒</h3><p>如果下週的你會看到今天這篇日誌，你最想提醒自己什麼？</p></article>
+        </div>
+
+        <article class="tool-card" style="margin-top: 18px;">
+          <h3>撰寫你的實習日誌</h3>
+          <p>寫完後會保存在這台裝置的瀏覽器中，重新整理頁面也還會保留。</p>
+
+          <div class="journal-form">
+            <input id="journalTitleInput" type="text" placeholder="日誌標題，例如：到瑞典第一天" />
+            <input id="journalDateInput" type="date" />
+            <textarea id="journalContentInput" placeholder="寫下今天的心情、觀察、遇到的人事物，或任何想記下來的片段..."></textarea>
+            <div class="journal-actions">
+              <button class="primary-btn" id="saveJournalBtn">儲存日誌</button>
+              <button class="light-btn" id="clearJournalFormBtn">清空欄位</button>
+            </div>
+          </div>
+
+          <div class="saved-journal-list" id="savedJournalList">
+            <div class="result-box">還沒有儲存任何日誌，現在就寫下第一篇吧。</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section-title">
+          <div>
+            <h2>FAQ 常見問題</h2>
+            <p>把實習生最容易卡住的問題先整理好。</p>
+          </div>
+          <div class="faq-search">
+            <input id="faqSearch" type="text" placeholder="搜尋問題，例如：刷卡、天氣、英文" />
+          </div>
+        </div>
+
+        <div class="faq-grid" id="faqGrid">
+          <article class="faq-item"><h3>瑞典英文真的很通嗎？</h3><p>大多數情況下是的，尤其在城市、校園與職場環境，但會幾句瑞典語更容易拉近距離。</p></article>
+          <article class="faq-item"><h3>要帶很多現金嗎？</h3><p>通常不用，瑞典非常偏向刷卡與行動支付，但建議先確認你的卡能否海外支付。</p></article>
+          <article class="faq-item"><h3>冬天真的會很難適應嗎？</h3><p>主要挑戰通常是日照短與風大，不一定只是溫度本身，所以作息與保暖都重要。</p></article>
+          <article class="faq-item"><h3>需要很正式穿搭嗎？</h3><p>多數情況偏簡潔俐落即可，不需要太誇張正式，但乾淨、得體通常是安全選擇。</p></article>
+          <article class="faq-item"><h3>fika 要怎麼融入？</h3><p>不用太有壓力，跟著坐下來、微笑、聊天、喝咖啡就好，先參與比先表現更重要。</p></article>
+          <article class="faq-item"><h3>如果很想家怎麼辦？</h3><p>建立固定節奏、找喜歡的店、記錄生活、和熟人聯絡，都能幫助你更穩地適應新環境。</p></article>
+          <article class="faq-item"><h3>瑞典交通方便嗎？</h3><p>多數城市大眾運輸清楚好懂，但要注意班次與冬季可能的延誤，提早查路線會比較安心。</p></article>
+          <article class="faq-item"><h3>物價真的很高嗎？</h3><p>相較台灣通常是的，尤其外食與住宿，但如果自己煮、善用學生方案，會好很多。</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Made for your Sweden internship era 🇸🇪｜完整實用版</div>
+  </footer>
+
+  <script>
+    const countdownDays = document.getElementById("countdownDays");
+    const countdownToggleBtn = document.getElementById("countdownToggleBtn");
+    const dailyHighlight = document.getElementById("dailyHighlight");
+
+    const currentTemp = document.getElementById("currentTemp");
+    const weatherSummary = document.getElementById("weatherSummary");
+    const winterBtn = document.getElementById("winterBtn");
+    const mildBtn = document.getElementById("mildBtn");
+    const summerBtn = document.getElementById("summerBtn");
+
+    const packingList = document.getElementById("packingList");
+    const packingProgress = document.getElementById("packingProgress");
+    const resetPackingBtn = document.getElementById("resetPackingBtn");
+
+    const rentInput = document.getElementById("rentInput");
+    const foodInput = document.getElementById("foodInput");
+    const transportInput = document.getElementById("transportInput");
+    const miscInput = document.getElementById("miscInput");
+    const calcBudgetBtn = document.getElementById("calcBudgetBtn");
+    const budgetPresetBtn = document.getElementById("budgetPresetBtn");
+    const budgetTotal = document.getElementById("budgetTotal");
+    const budgetSummary = document.getElementById("budgetSummary");
+    const budgetAdvice = document.getElementById("budgetAdvice");
+
+    const cityFilters = document.querySelectorAll(".city-filter");
+    const cityCards = document.querySelectorAll(".city-card");
+
+    const trainFrom = document.getElementById("trainFrom");
+    const trainTo = document.getElementById("trainTo");
+    const trainSearchBtn = document.getElementById("trainSearchBtn");
+    const trainExampleBtn = document.getElementById("trainExampleBtn");
+    const trainSearchResult = document.getElementById("trainSearchResult");
+
+    const sekInput = document.getElementById("sekInput");
+    const rateInput = document.getElementById("rateInput");
+    const convertBtn = document.getElementById("convertBtn");
+    const convertResult = document.getElementById("convertResult");
+
+    const tripIdeaBtn = document.getElementById("tripIdeaBtn");
+    const tripIdeaResult = document.getElementById("tripIdeaResult");
+
+    const journalTitleInput = document.getElementById("journalTitleInput");
+    const journalDateInput = document.getElementById("journalDateInput");
+    const journalContentInput = document.getElementById("journalContentInput");
+    const saveJournalBtn = document.getElementById("saveJournalBtn");
+    const clearJournalFormBtn = document.getElementById("clearJournalFormBtn");
+    const savedJournalList = document.getElementById("savedJournalList");
+
+    const todoInput = document.getElementById("todoInput");
+    const addTodoBtn = document.getElementById("addTodoBtn");
+    const todoList = document.getElementById("todoList");
+    const todoCount = document.getElementById("todoCount");
+
+    const faqSearch = document.getElementById("faqSearch");
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    let countdownMode = "departure";
+    let journalEntries = [];
+
+    function updateCountdown() {
+      const today = new Date();
+      const departureDate = new Date("2026-08-01T00:00:00");
+      const diffTime = departureDate - today;
+      const diffDays = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+
+      if (countdownMode === "departure") {
+        countdownDays.textContent = `${diffDays} 天`;
+        dailyHighlight.textContent = diffDays > 30
+          ? "現在最適合整理文件、預算與住宿資訊。"
+          : "出發愈來愈近，記得確認機場交通與第一週生活用品。";
+      } else {
+        countdownDays.textContent = diffDays === 0 ? "今天出發" : `再 ${diffDays} 天抵達新生活`;
+        dailyHighlight.textContent = "提醒自己：剛開始不需要完美，先把生活節奏建立起來就很棒。";
+      }
+    }
+
+    function setWeatherMode(mode) {
+      if (mode === "winter") {
+        currentTemp.textContent = "-4°C";
+        weatherSummary.textContent = "寒冷、乾燥偏凍，帽子、手套與防風外套一定要有。";
+      } else if (mode === "summer") {
+        currentTemp.textContent = "22°C";
+        weatherSummary.textContent = "白天長、舒適偏暖，但早晚仍可能有點涼。";
+      } else {
+        currentTemp.textContent = "12°C";
+        weatherSummary.textContent = "偏涼、有風，洋蔥式穿搭最安全。";
+      }
+    }
+
+    function updatePackingProgress() {
+      const items = Array.from(packingList.querySelectorAll(".packing-item"));
+      const checked = items.filter(item => item.querySelector("input").checked).length;
+      items.forEach(item => item.classList.toggle("done", item.querySelector("input").checked));
+      packingProgress.textContent = `已完成 ${checked} / ${items.length} 項`;
+    }
+
+    function updateBudget() {
+      const rent = Number(rentInput.value) || 0;
+      const food = Number(foodInput.value) || 0;
+      const transport = Number(transportInput.value) || 0;
+      const misc = Number(miscInput.value) || 0;
+      const total = rent + food + transport + misc;
+
+      budgetTotal.textContent = `總計：${total} SEK / 月`;
+      budgetSummary.innerHTML = `
+        <div class="budget-line"><span>住宿</span><strong>${rent} SEK</strong></div>
+        <div class="budget-line"><span>飲食</span><strong>${food} SEK</strong></div>
+        <div class="budget-line"><span>交通</span><strong>${transport} SEK</strong></div>
+        <div class="budget-line"><span>娛樂／其他</span><strong>${misc} SEK</strong></div>
+      `;
+
+      if (total <= 9500) {
+        budgetAdvice.textContent = "這是偏節省型預算，適合學生宿舍、自己煮、外食頻率較低的生活方式。";
+      } else if (total <= 13000) {
+        budgetAdvice.textContent = "這是偏中等生活型態的預算，大多數實習生會落在這個範圍附近。";
+      } else {
+        budgetAdvice.textContent = "這是相對寬鬆的預算配置，住市中心、常外食或週末活動較多時很常見。";
+      }
+    }
+
+    function updateTodoCount() {
+      const items = Array.from(todoList.querySelectorAll(".todo-item"));
+      const checked = items.filter(item => item.querySelector("input").checked).length;
+      items.forEach(item => item.classList.toggle("done", item.querySelector("input").checked));
+      todoCount.textContent = `已完成 ${checked} / ${items.length} 項`;
+    }
+
+    function buildTrainSearchUrl(from, to) {
+      const query = encodeURIComponent(`${from} ${to}`.trim());
+      return `https://www.sj.se/en/search-journey/search/${query}`;
+    }
+
+    function renderJournalEntries() {
+      if (!journalEntries.length) {
+        savedJournalList.innerHTML = '<div class="result-box">還沒有儲存任何日誌，現在就寫下第一篇吧。</div>';
+        return;
+      }
+
+      savedJournalList.innerHTML = journalEntries
+        .map((entry, index) => `
+          <div class="saved-journal-item">
+            <h4>${entry.title}</h4>
+            <div class="saved-journal-meta">${entry.date || "未填日期"}</div>
+            <div>${entry.content.replace(/\n/g, "<br />")}</div>
+            <div class="journal-actions">
+              <button class="light-btn" data-delete-journal="${index}">刪除這篇</button>
+            </div>
+          </div>
+        `)
+        .join("");
+    }
+
+    function saveJournalEntries() {
+      localStorage.setItem("swedenInternJournalEntries", JSON.stringify(journalEntries));
+    }
+
+    function loadJournalEntries() {
+      const saved = localStorage.getItem("swedenInternJournalEntries");
+      journalEntries = saved ? JSON.parse(saved) : [];
+      renderJournalEntries();
+    }
+
+    function clearJournalForm() {
+      journalTitleInput.value = "";
+      journalDateInput.value = "";
+      journalContentInput.value = "";
+    }
+
+    countdownToggleBtn.addEventListener("click", () => {
+      countdownMode = countdownMode === "departure" ? "arrival" : "departure";
+      countdownToggleBtn.textContent = countdownMode === "departure" ? "切換到抵達提醒" : "切換到出發倒數";
+      updateCountdown();
+    });
+
+    winterBtn.addEventListener("click", () => setWeatherMode("winter"));
+    mildBtn.addEventListener("click", () => setWeatherMode("mild"));
+    summerBtn.addEventListener("click", () => setWeatherMode("summer"));
+
+    packingList.addEventListener("change", updatePackingProgress);
+    resetPackingBtn.addEventListener("click", () => {
+      packingList.querySelectorAll('input[type="checkbox"]').forEach(input => {
+        input.checked = false;
+      });
+      updatePackingProgress();
+    });
+
+    calcBudgetBtn.addEventListener("click", updateBudget);
+    budgetPresetBtn.addEventListener("click", () => {
+      rentInput.value = 5200;
+      foodInput.value = 2200;
+      transportInput.value = 900;
+      miscInput.value = 900;
+      updateBudget();
+    });
+
+    cityFilters.forEach(button => {
+      button.addEventListener("click", () => {
+        cityFilters.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const type = button.dataset.city;
+        cityCards.forEach(card => {
+          const match = type === "all" || card.dataset.type === type;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    trainExampleBtn.addEventListener("click", () => {
+      trainFrom.value = "Stockholm";
+      trainTo.value = "Uppsala";
+      trainSearchResult.textContent = "已帶入範例：Stockholm → Uppsala，可直接按下查詢。";
+    });
+
+    trainSearchBtn.addEventListener("click", () => {
+      const from = trainFrom.value.trim();
+      const to = trainTo.value.trim();
+
+      if (!from || !to) {
+        trainSearchResult.textContent = "請先輸入起點與終點城市，例如 Stockholm → Gothenburg。";
+        return;
+      }
+
+      const url = buildTrainSearchUrl(from, to);
+      trainSearchResult.innerHTML = `正在為你準備查詢：<strong>${from} → ${to}</strong><br />若沒有自動開啟，<a href="${url}" target="_blank" rel="noopener">點我前往 SJ</a>`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    convertBtn.addEventListener("click", () => {
+      const sek = Number(sekInput.value) || 0;
+      const rate = Number(rateInput.value) || 0;
+      const twd = Math.round(sek * rate);
+      convertResult.textContent = `${sek} SEK 約等於 ${twd} TWD`;
+    });
+
+    tripIdeaBtn.addEventListener("click", () => {
+      const ideas = [
+        "搭火車去 Uppsala，看老城區、教堂，再找一間咖啡店慢慢坐。",
+        "去 Stockholm 群島搭船，安排一個很北歐的放空日。",
+        "去 Gothenburg 逛市集與港邊，晚上吃海鮮或簡單散步。",
+        "挑一個博物館日，搭配 fika，讓週末節奏慢下來。",
+        "安排 Malmö 一日走走，感受更年輕、更國際的城市氛圍。"
+      ];
+      const pick = ideas[Math.floor(Math.random() * ideas.length)];
+      tripIdeaResult.textContent = pick;
+    });
+
+    saveJournalBtn.addEventListener("click", () => {
+      const title = journalTitleInput.value.trim();
+      const date = journalDateInput.value;
+      const content = journalContentInput.value.trim();
+
+      if (!title || !content) {
+        savedJournalList.innerHTML = '<div class="result-box">請至少填寫日誌標題與內容，才能儲存喔。</div>';
+        renderJournalEntries();
+        return;
+      }
+
+      journalEntries.unshift({ title, date, content });
+      saveJournalEntries();
+      renderJournalEntries();
+      clearJournalForm();
+    });
+
+    clearJournalFormBtn.addEventListener("click", clearJournalForm);
+
+    addTodoBtn.addEventListener("click", () => {
+      const value = todoInput.value.trim();
+      if (!value) return;
+
+      const li = document.createElement("li");
+      li.className = "todo-item";
+      li.innerHTML = `<input type="checkbox" /><span class="todo-text">${value}</span>`;
+      todoList.appendChild(li);
+      todoInput.value = "";
+      updateTodoCount();
+    });
+
+    todoList.addEventListener("change", updateTodoCount);
+
+    savedJournalList.addEventListener("click", (event) => {
+      const deleteIndex = event.target.dataset.deleteJournal;
+      if (deleteIndex === undefined) return;
+
+      journalEntries.splice(Number(deleteIndex), 1);
+      saveJournalEntries();
+      renderJournalEntries();
+    });
+
+    faqSearch.addEventListener("input", () => {
+      const keyword = faqSearch.value.trim().toLowerCase();
+      faqItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.classList.toggle("hidden", !text.includes(keyword));
+      });
+    });
+
+    updateCountdown();
+    setWeatherMode("mild");
+    updatePackingProgress();
+    updateBudget();
+    updateTodoCount();
+    loadJournalEntries();
+    convertBtn.click();
+  </script>
+</body>
+</html>
